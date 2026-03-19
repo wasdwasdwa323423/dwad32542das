@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ascend — DiaSMP</title>
+  <link rel="icon" href="../ima/ascend.png" type="image/webp">
+  <link rel="stylesheet" href="../mainstyle.css">
+  <link rel="stylesheet" href="../tiers.css">
+</head>
+<body>
+  <header class="tier-header">
+    <div class="container header-top">
+      <a class="brand" href="../index.html">
+        <img class="brand-logo" src="../ima/ascend.png" alt="Ascend">
+        <span class="brand-name">Ascend</span>
+      </a>
+
+      <nav class="main-nav">
+        <span class="nav-link nav-link-disabled">Home</span>
+        <a href="#" class="nav-link active">Rankings</a>
+        <div class="nav-dropdown">
+          <a href="#" class="nav-link">
+            <img src="../ima/discord.svg" alt="Discord" style="width:18px;height:18px;">
+            <span>Discords</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="header-right">
+        <div class="search-box">
+          <input type="text" id="playerSearch" placeholder="Search player...">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10zm0-8.5A3.5 3.5 0 1 1 7 10.5 3.5 3.5 0 0 1 7 3.5z" fill="currentColor"/>
+            <path d="M10.5 10.5l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="server-info">
+      <button class="info-btn">Information</button>
+      <div class="server-ip">
+        <span class="server-label">SERVER IP</span>
+        <span class="server-address">Not Available</span>
+        <button class="copy-btn" title="Copy IP">📋</button>
+        <a href="#" class="discord-btn" title="Discord">💬</a>
+      </div>
+    </div>
+
+    <div class="mode-tabs-container">
+      <div class="container mode-tabs">
+        <a class="tab" href="../index.html"><img src="../ima/overall.svg"><span>Overall</span></a>
+        <a class="tab" href="../crystal/crystal.html"><img src="../ima/vanilla.svg"><span>Crystal</span></a>
+        <a class="tab" href="../uhc/uhc.html"><img src="../ima/uhc.svg"><span>UHC</span></a>
+        <a class="tab" href="../DiaPot/DiaPot.html"><img src="/ima/DiaPot.svg" alt="DiaPot"><span>DiaPot</span></a>
+        <a class="tab active" href="./DiaSMP.html"><img src="../ima/DiaSMP.png"><span>DiaSMP</span></a>
+        <a class="tab" href="../nethpot/nethpot.html"><img src="../ima/nethop.svg"><span>Nethpot</span></a>
+        <a class="tab" href="../smp/smp.html"><img src="../ima/smp.svg"><span>SMP</span></a>
+        <a class="tab" href="../sword/sword.html"><img src="../ima/sword.svg"><span>Sword</span></a>
+        <a class="tab" href="../axe/axe.html"><img src="../ima/axe.svg"><span>Axe</span></a>
+        <a class="tab" href="../mace/mace.html"><img src="../ima/mace.svg"><span>Mace</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="tiers-wrap">
+      <div class="tier-col" data-tier="1">
+        <div class="tier-head t1"><img src="../ima/tier_1.svg" alt=""><span>Tier 1</span></div>
+        <ul class="tier-list" id="tier1"></ul>
+      </div>
+      <div class="tier-col" data-tier="2">
+        <div class="tier-head t2"><img src="../ima/tier_2.svg" alt=""><span>Tier 2</span></div>
+        <ul class="tier-list" id="tier2"></ul>
+      </div>
+      <div class="tier-col" data-tier="3">
+        <div class="tier-head t3"><img src="../ima/tier_3.svg" alt=""><span>Tier 3</span></div>
+        <ul class="tier-list" id="tier3"></ul>
+      </div>
+      <div class="tier-col" data-tier="4">
+        <div class="tier-head t4"><span>Tier 4</span></div>
+        <ul class="tier-list" id="tier4"></ul>
+      </div>
+      <div class="tier-col" data-tier="5">
+        <div class="tier-head t5"><span>Tier 5</span></div>
+        <ul class="tier-list" id="tier5"></ul>
+      </div>
+    </section>
+    <div id="syncStatus"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p>© <span id="year"></span> Ascend Tierlist</p>
+    </div>
+  </footer>
+
+<script>
+  window.API_BASE = "";
+  window.DATASET = "data2";
+  window.MODE_FOLDER = "DiaSMP";
+</script>
+<script src="../profile-popup.js"></script>
+<script src="../header-script.js"></script>
+<script src="../tiers.js"></script>
+<script>
+  (function () {
+    const block = e => { e.preventDefault(); e.stopPropagation(); return false; };
+    document.addEventListener('contextmenu', block, { capture: true });
+    ['copy','cut','paste','dragstart','drop'].forEach(t => {
+      document.addEventListener(t, block, { capture: true });
+    });
+    document.addEventListener('keydown', function (e) {
+      const k = (e.key || '').toLowerCase();
+      if (
+        e.key === 'F12' ||
+        ((e.ctrlKey || e.metaKey) && ['u','s','p'].includes(k)) ||
+        ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i','j','c','k'].includes(k))
+      ) block(e);
+    }, true);
+    if ('onselectstart' in document) document.onselectstart = () => false;
+    if ('ondragstart' in document) document.ondragstart = () => false;
+    document.addEventListener('gesturestart', block, { capture: true });
+    document.addEventListener('gesturechange', block, { capture: true });
+    document.addEventListener('gestureend', block, { capture: true });
+    document.addEventListener('touchstart', function(){}, { passive: true });
+  })();
+</script>
+</body>
+</html>
